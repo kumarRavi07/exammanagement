@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Rooms - Exam Hall Management System</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0; padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        header {
+            background-color: #2c3e50; /* Darker header for contrast */
+            color: white;
+            padding: 8px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        nav ul {
+            list-style: none; padding: 0; text-align: center;
+            background-color: #2c3e50;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        nav ul li {
+            display: inline-block;
+            margin: 0;
+            position: relative;
+        }
+        nav ul li a {
+            color: #f8f9fa;
+            text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        nav ul li a:hover {
+            background-color: #007bff;
+            border-radius: 5px;
+            color: white;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            min-width: 180px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.25);
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 18px;
+            text-decoration: none;
+            display: block;
+        }
+        .dropdown-content a:hover {
+            background-color: #f0f0f0;
+            color: #0056b3;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        main {
+            padding: 30px 20px;
+            text-align: center;
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 2.2em;
+        }
+        table {
+            width: 100%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            text-align: center;
+            color: #333;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+        tr:nth-child(even) {
+          background-color: #f8f9fa;
+        }
+        tr:hover {
+            background-color: #e9ecef; /* Subtle hover effect */
+            transition: background-color 0.3s ease;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 18px; /* Larger padding for buttons */
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin: 2px;
+        }
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-1px);
+        }
+        .edit-btn {
+            background-color: #28a745; /* Green for edit */
+        }
+        .edit-btn:hover {
+            background-color: #218838;
+        }
+        .delete-btn {
+            background-color: #dc3545;
+        }
+        .delete-btn:hover {
+            background-color: #c82333;
+        }
+        .message {
+            padding: 15px;
+            margin: 20px auto;
+            border-radius: 8px;
+            color: white;
+            display: none;
+            text-align: center;
+            max-width: 600px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            font-weight: bold;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/home">Home</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li class="dropdown">
+                    <a href="#">Exams</a>
+                    <div class="dropdown-content">
+                        <a href="/add-exam">Add Exam</a>
+                        <a href="/view-exam">View Exams</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Rooms</a>
+                    <div class="dropdown-content">
+                        <a href="/add-room">Add Room</a>
+                        <a href="/view-room">View Rooms</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Subjects</a>
+                    <div class="dropdown-content">
+                        <a href="/add-subject">Add Subject</a>
+                        <a href="/view-subject">View Subjects</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Teachers</a>
+                    <div class="dropdown-content">
+                        <a href="/add-teacher">Add Teacher</a>
+                        <a href="/view-teacher">View Teachers</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Allocations</a>
+                    <div class="dropdown-content">
+                        <a href="/add-allocations">Add Room Allocation</a>
+                        <a href="/view-allocations">View Room Allocations</a>
+                        <a href="/student-allocations">Add Student Allocation</a>
+                        <a href="/view-student-allocations">View Student Allocations</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Students</a>
+                    <div class="dropdown-content">
+                        <a href="/add-student">Add Student</a>
+                        <a href="/view-student">View Students</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+<main>
+    <h1>View All Rooms</h1>
+    <div id="message"></div> <!-- Added message div -->
+    <table id="room-table">
+        <thead>
+            <tr>
+                <th>Room Name</th>
+                <th>Capacity</th>
+                <th>Floor</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</main>
+
+<script>
+const tableBody = document.querySelector('#room-table tbody');
+const messageDiv = document.getElementById('message'); // Get the message div
+
+const API_BASE_URL = 'http://127.0.0.1:5000'; // Your Flask backend URL
+
+let allRooms = []; // To store fetched room data
+
+function showMessage(type, message) {
+    messageDiv.className = `message ${type}`;
+    messageDiv.innerHTML = message;
+    messageDiv.style.display = 'block';
+    setTimeout(() => messageDiv.style.display = 'none', 3000); // Hide after 3 seconds
+}
+
+async function fetchRooms() {
+    try {
+        const response = await fetch(`${API_BASE_URL}/rooms`);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        allRooms = await response.json();
+        renderRooms();
+    } catch (error) {
+        console.error("Error fetching rooms:", error);
+        showMessage('error', '❌ Failed to load rooms. Please try again later.');
+        tableBody.innerHTML = '<tr><td colspan="5">Failed to load rooms.</td></tr>';
+    }
+}
+
+function renderRooms() {
+    tableBody.innerHTML = '';
+
+    if (allRooms.length === 0) {
+        tableBody.innerHTML = '<tr><td colspan="4">No rooms available</td></tr>';
+        return;
+    }
+
+    allRooms.forEach(room => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${room.name || '-'}</td>
+            <td>${room.capacity || '-'}</td>
+            <td>${room.floor || '-'}</td>
+            <td>
+                <button class="edit-btn" onclick="editRoom('${room._id}')">Edit</button>
+                <button class="delete-btn" onclick="deleteRoom('${room._id}')">Delete</button>
+            </td>
+        `;
+        tableBody.appendChild(row);
+    });
+}
+
+window.deleteRoom = async (id) => {
+    if (confirm('Are you sure you want to delete this room?')) {
+        try {
+            const response = await fetch(`${API_BASE_URL}/rooms/${id}`, {
+                method: 'DELETE'
+            });
+
+            const result = await response.json();
+            if (response.ok) {
+                showMessage('success', `✅ ${result.message}`);
+                fetchRooms(); // Refresh table
+            } else {
+                showMessage('error', `❌ ${result.message || 'Failed to delete room.'}`);
+            }
+        } catch (error) {
+            console.error("Error deleting room:", error);
+            showMessage('error', 'An error occurred while deleting the room.');
+        }
+    }
+}
+
+window.editRoom = async (id) => {
+    const room = allRooms.find(r => r._id === id);
+    if (!room) {
+        showMessage('error', 'Room not found for editing.');
+        return;
+    }
+
+    const newName = prompt("Edit Room Name:", room.name);
+    const newCapacity = prompt("Edit Capacity:", room.capacity);
+    const newFloor = prompt("Edit Floor:", room.floor);
+
+    if (!newName || !newCapacity || !newFloor) {
+        showMessage('error', '⚠️ All fields are required for editing!');
+        return;
+    }
+
+    const updatedRoomData = {
+        name: newName.trim(),
+        capacity: parseInt(newCapacity),
+        floor: newFloor.trim()
+    };
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/rooms/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(updatedRoomData)
+        });
+
+        const result = await response.json();
+        if (response.ok) {
+            showMessage('success', `✅ ${result.message}`);
+            fetchRooms(); // Refresh table
+        } else {
+            showMessage('error', `❌ ${result.message || 'Failed to update room.'}`);
+        }
+    } catch (error) {
+        console.error("Error updating room:", error);
+        showMessage('error', 'An error occurred while updating the room.');
+    }
+};
+
+fetchRooms(); // Initial load
+
+</script>
+
+</body>
+</html>

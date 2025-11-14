@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Exam Hall Management System</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #71b7e6, #9b59b6); /* Modern gradient */
+            color: #ffffff;
+            overflow: hidden; /* Prevent scroll */
+            position: relative;
+        }
+
+        /* Animated background elements */
+        .background-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .background-elements div {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+        }
+
+        .background-elements div:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .background-elements div:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .background-elements div:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .background-elements div:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .background-elements div:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .background-elements div:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .background-elements div:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+        .background-elements div:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+        .background-elements div:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+        .background-elements div:nth-child(10) { left: 85%; width: 150px; height: 150px; animation-delay: 11s; }
+
+        @keyframes animate {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+        }
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.7); /* Darker overlay for content */
+            padding: 50px 70px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            max-width: 900px;
+            width: 90%;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+        }
+
+        p {
+            font-size: 1.4em;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            color: #e0e0e0;
+        }
+
+        .auth-buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap; /* Responsive wrapping */
+        }
+
+        .auth-buttons a {
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            color: white; /* Default text color */
+        }
+
+        .student-login-btn {
+            background: linear-gradient(45deg, #2196F3, #21CBF3); /* Blue gradient */
+            border: 1px solid #1976D2;
+        }
+
+        .student-login-btn:hover {
+            background: linear-gradient(45deg, #1976D2, #19B5D2);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 123, 255, 0.4);
+        }
+
+        .teacher-login-btn {
+            background: linear-gradient(45deg, #4CAF50, #8BC34A); /* Green gradient */
+            border: 1px solid #388E3C;
+        }
+
+        .teacher-login-btn:hover {
+            background: linear-gradient(45deg, #388E3C, #689F38);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        blockquote {
+            font-size: 1.5em;
+            margin: 30px auto;
+            padding: 20px;
+            border-left: 5px solid #2196F3;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-style: italic;
+            max-width: 700px;
+            line-height: 1.5;
+        }
+
+        blockquote cite {
+            display: block;
+            margin-top: 15px;
+            font-size: 0.8em;
+            color: #b3e0ff;
+        }
+
+        .auth-options {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .auth-options a {
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+
+        .signup-btn {
+            background: linear-gradient(45deg, #00C9FF, #92FE9D); /* Light blue to green */
+            border: 1px solid #00B0FF;
+        }
+
+        .signup-btn:hover {
+            background: linear-gradient(45deg, #00B0FF, #76EE9B);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(0, 201, 255, 0.4);
+        }
+
+        .signin-btn {
+            background: linear-gradient(45deg, #FF512F, #DD2476); /* Orange to pink */
+            border: 1px solid #F44336;
+        }
+
+        .signin-btn:hover {
+            background: linear-gradient(45deg, #F44336, #C51162);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(255, 81, 47, 0.4);
+        }
+
+        footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9em;
+            z-index: 1;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="background-elements">
+        <div></div><div></div><div></div><div></div><div></div>
+        <div></div><div></div><div></div><div></div><div></div>
+    </div>
+    <div class="container">
+        <h1>Welcome to the Exam Hall Management System</h1>
+        <p>Your comprehensive solution for managing examinations, rooms, subjects, teachers, and student allocations efficiently.</p>
+        <blockquote>
+            "The beautiful thing about learning is that no one can take it away from you."
+            <cite>— B.B. King</cite>
+        </blockquote>
+        <div class="auth-options">
+            <a href="/register" class="signup-btn">Sign Up</a>
+            <a href="/login" class="signin-btn">Sign In</a>
+        </div>
+    </div>
+    <footer>
+        &copy; 2023 Exam Hall Management System. All rights reserved.
+    </footer>
+</body>
+</html>
